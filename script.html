@@ -1,0 +1,82 @@
+// js/script.js
+let carrito = JSON.parse(localStorage.getItem('carritoMoonWear')) || [];
+
+// Actualizar contador del carrito
+function actualizarContador() {
+    const count = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+    document.querySelectorAll('.cart-count').forEach(el => {
+        if (el) el.textContent = count;
+    });
+}
+
+// Agregar producto al carrito
+function agregarAlCarrito(id, nombre, precio, img) {
+    const existente = carrito.find(item => item.id === id);
+    if (existente) {
+        existente.cantidad++;
+    } else {
+        carrito.push({ id, nombre, precio, img, cantidad: 1 });
+    }
+    localStorage.setItem('carritoMoonWear', JSON.stringify(carrito));
+    actualizarContador();
+    alert(`${nombre} agregado al carrito`);
+}
+
+// Eliminar producto
+function eliminarDelCarrito(index) {
+    carrito.splice(index, 1);
+    localStorage.setItem('carritoMoonWear', JSON.stringify(carrito));
+    actualizarContador();
+}
+
+// Cambiar cantidad
+function cambiarCantidad(index, nuevaCantidad) {
+    nuevaCantidad = parseInt(nuevaCantidad);
+    if (nuevaCantidad < 1) nuevaCantidad = 1;
+    carrito[index].cantidad = nuevaCantidad;
+    localStorage.setItem('carritoMoonWear', JSON.stringify(carrito));
+    actualizarContador();
+}
+
+// Mostrar carrito en modal (para botones rápidos)
+function mostrarCarrito() {
+    // Esta función se usa en los botones de carrito
+    alert("Ve a la sección 'Compras' para ver tu carrito completo");
+}
+
+// Finalizar compra
+function finalizarCompra() {
+    if (carrito.length === 0) return;
+    alert("¡Gracias por tu compra en Moon Wear! 🎉");
+    carrito = [];
+    localStorage.setItem('carritoMoonWear', JSON.stringify(carrito));
+    actualizarContador();
+    // Recargar la página de compras si estás en ella
+    if (window.location.pathname.includes('compras.html')) {
+        location.reload();
+    }
+}
+
+// Inicializar al cargar cualquier página
+document.addEventListener('DOMContentLoaded', () => {
+    actualizarContador();
+});
+
+// Buscador por nombre de producto
+document.getElementById("searchInput").addEventListener("input", function() {
+    let filtro = this.value.toLowerCase();
+    let productos = document.querySelectorAll(".product-card");
+
+    productos.forEach(producto => {
+        let titulo = producto.querySelector(".card-title").textContent.toLowerCase();
+
+        if (titulo.includes(filtro)) {
+            producto.style.display = "block"; // mostrar
+        } else {
+            producto.style.display = "none"; // ocultar
+        }
+    });
+});
+function irCheckout() {
+    window.location.href = "checkout.html"; 
+}

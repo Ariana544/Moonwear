@@ -1,0 +1,27 @@
+<?php
+include("conexion.php");
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $nombre = $_POST['nombre'];
+    $correo = $_POST['correo'];
+    $telefono = $_POST['telefono'];
+    $usuario = $_POST['usuario'];
+    $contrasena = password_hash($_POST['contrasena'], PASSWORD_DEFAULT);
+
+    $sql = "INSERT INTO administradores (nombre, correo, telefono, usuario, contrasena)
+            VALUES ('$nombre', '$correo', '$telefono', '$usuario', '$contrasena')";
+
+    if ($conn->query($sql) === TRUE) {
+        echo "<script>
+                alert('✅ Administrador ingresado correctamente');
+                window.location.href = 'registro.html';
+              </script>";
+    } else {
+        echo "<script>
+                alert('❌ Error al registrar: " . $conn->error . "');
+                window.location.href = 'registro.html';
+              </script>";
+    }
+}
+?>
+

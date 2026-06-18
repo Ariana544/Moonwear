@@ -1,0 +1,201 @@
+<?php
+// Conexión a la base de datos
+$servername = "localhost";
+$username = "root";
+$password = "";
+$dbname = "tienda";
+
+$conn = new mysqli($servername, $username, $password, $dbname);
+if ($conn->connect_error) {
+    die("❌ Conexión fallida: " . $conn->connect_error);
+}
+
+// Registrar producto
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['registrar'])) {
+    $nombre = $_POST['nombre_producto'];
+    $descripcion = $_POST['descripcion_producto'];
+    $existencia = $_POST['existencia'];
+    $precio = $_POST['precio'];
+    $imagen = NULL;
+
+    if (!empty($_FILES['imagen']['tmp_name'])) {
+        $imagen = addslashes(file_get_contents($_FILES['imagen']['tmp_name']));
+    }
+
+    $sql = "INSERT INTO otros (nombre_producto, descripcion_producto, existencia, precio, imagen)
+            VALUES ('$nombre', '$descripcion', '$existencia', '$precio', '$imagen')";
+    $conn->query($sql);
+}
+
+// Eliminar producto
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['confirmar_eliminar'])) {
+    $nombre = $_POST['producto_eliminar'];
+    $conn->query("DELETE FROM otros WHERE nombre_producto='$nombre'");
+}
+
+// Modificar producto
+if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST['modificar'])) {
+    $original = $_POST['producto_original'];
+    $nuevo = $_POST['nombre_nuevo'];
+    $existencia = $_POST['existencia_nueva'];
+
+    $sql = "UPDATE otros SET nombre_producto='$nuevo', existencia='$existencia' WHERE nombre_producto='$original'";
+    $conn->query($sql);
+}
+
+// Consultar inventario
+$result = $conn->query("SELECT nombre_producto, existencia FROM otros");
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventario Otros - Moon Wear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Barra Superior -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-3">🌙 Moon Wear</a>
+            <span class="text-white ms-3 fs-5">Inventario de Otros</span>
+            <div class="ms-auto d-flex gap-2">
+               <a href="ventas.php" class="btn btn-outline-light">Niños</a>
+                <a href="dama.php" class="btn btn-outline-light">Dama</a>
+                <a href="caballero.php" class="btn btn-outline-light">Caballero</a>
+                <a href="otros.php" class="btn btn-outline-light">Otros</a>
+                <a href="prin.html" class="btn btn-outline-light">Cerrar sesion</a>
+                 <a href="administrando.html" class="btn btn-outline-light">Panel de administradores</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Formulario de Registro Horizontal -->
+    <div class="container-fluid bg-light py-3 sticky-top" style="top:70px; z-index:1040;">
+        <form method="POST" enctype="multipart/form-data" class="row g-3 align-items-end">
+            <div class="col-md-2">
+                <label>Nombre</label>
+                <input type="text" name="nombre_producto" class="form-control" required>
+            </div>
+            <div class="col-md-3">
+                <label>Descripción</label>
+                <input type="text" name="descripcion_producto" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label>Existencia</label>
+                <input type="number" name="existencia" class="form-control" required>
+            </div>
+            <div class="col-md-2">
+                <label>Precio</label>
+                <input type="number" step="0.01" name="precio" class="form-control">
+            </div>
+            <div class="col-md-2">
+                <label>Imagen</label>
+                <input type="file" name="imagen" class="form-control">
+            </div>
+            <div class="col-md-1">
+                <button type="submit" name="registrar" class="btn btn-success w-100">Registrar</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabla Inventario -->
+    <div class="container mt-5 pt-5">
+        <table class="table table-striped text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>Nombre del Producto</th>
+                    <th>Existencia</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php while($row = $result->fetch_assoc()) { ?>
+                    <tr>
+                        <td><?php echo $row['nombre_producto']; ?></td>
+                        <td><?php echo $row['existencia']; ?></td>
+                        <td>
+                            <!-- Botón Eliminar -->
+                            <button class="btn btn-danger btn-sm" onclick="confirmarEliminar('<?php echo $row['nombre_producto']; ?>')">Eliminar</button>
+                            <!-- Botón Modificar -->
+                            <button class="btn btn-warning btn-sm" 
+                                    onclick="mostrarModal('<?php echo $row['nombre_producto']; ?>', '<?php echo $row['existencia']; ?>')">
+                                Modificar
+                            </button>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Modal Modificar -->
+    <div class="modal fade" id="modalModificar" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form method="POST" action="otros.php">
+            <div class="modal-header">
+              <h5 class="modal-title">Modificar Producto</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <input type="hidden" name="producto_original" id="producto_original">
+              <div class="mb-3">
+                <label>Nuevo Nombre</label>
+                <input type="text" name="nombre_nuevo" id="nombre_nuevo" class="form-control" required>
+              </div>
+              <div class="mb-3">
+                <label>Nueva Existencia</label>
+                <input type="number" name="existencia_nueva" id="existencia_nueva" class="form-control" required>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" name="modificar" class="btn btn-success">Guardar Cambios</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Eliminar -->
+    <div class="modal fade" id="modalEliminar" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <form method="POST" action="otros.php">
+            <div class="modal-header">
+              <h5 class="modal-title">Confirmar Eliminación</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <p>¿Seguro que deseas eliminar este producto?</p>
+              <input type="hidden" name="producto_eliminar" id="producto_eliminar">
+            </div>
+            <div class="modal-footer">
+              <button type="submit" name="confirmar_eliminar" class="btn btn-danger">Eliminar</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+    function mostrarModal(nombre, existencia) {
+        document.getElementById("producto_original").value = nombre;
+        document.getElementById("nombre_nuevo").value = nombre;
+        document.getElementById("existencia_nueva").value = existencia;
+        var modal = new bootstrap.Modal(document.getElementById('modalModificar'));
+        modal.show();
+    }
+
+    function confirmarEliminar(nombre) {
+        document.getElementById("producto_eliminar").value = nombre;
+        var modal = new bootstrap.Modal(document.getElementById('modalEliminar'));
+        modal.show();
+    }
+    </script>
+</body>
+</html>

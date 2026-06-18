@@ -1,0 +1,25 @@
+<?php
+include("conexion.php");
+
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    $usuario = $_POST['usuario'];
+    $contrasena = $_POST['contrasena'];
+
+    $sql = "SELECT * FROM administradores WHERE usuario='$usuario'";
+    $result = $conn->query($sql);
+
+    if ($result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        if (password_verify($contrasena, $row['contrasena'])) {
+            header("Location: administrando.html");
+            exit();
+        } else {
+            header("Location: admin.php?error=Usuario_o_contraseña_incorrecta");
+            exit();
+        }
+    } else {
+        header("Location: admin.php?error=Usuario_o_contraseña_incorrecta");
+        exit();
+    }
+}
+?>

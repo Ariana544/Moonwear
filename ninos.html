@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dama - Moon Wear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .product-card {
+            transition: all 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .product-img {
+            height: 260px;
+            object-fit: cover;
+        }
+        .navbar-top { position: sticky; top: 0; z-index: 1030; }
+        .navbar-categorias { position: sticky; top: 76px; z-index: 1020; }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior Principal -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 navbar-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">🌙 Moon Wear</a>
+
+            <div class="mx-auto flex-grow-1 px-4" style="max-width: 500px;">
+                <div class="input-group">
+                    <input type="text" class="form-control" placeholder="Buscar productos..." id="searchInput">
+                    <button class="btn btn-light" type="button"><i class="fas fa-search"></i></button>
+                </div>
+            </div>
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="compras.html" class="btn btn-outline-light">🛒 Compras</a>
+                <a href="ofertas.html" class="btn btn-outline-light">💸 Ofertas</a>
+                <a href="reseñas.html" class="btn btn-outline-light">🗣 Reseñas</a>
+                <a href="recomendaciones.html" class="btn btn-outline-light">⭐ Recomendaciones</a>
+                
+                <button onclick="mostrarCarrito()" class="btn btn-warning position-relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Segunda Barra - Categorías -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom py-2 navbar-categorias">
+        <div class="container">
+            <ul class="navbar-nav mx-auto gap-4">
+                <li class="nav-item"><a class="nav-link fw-bold" href="ninos.html">👦 Niños</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold active" href="dama.html">👗 Dama</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold" href="caballero.html">👔 Caballero</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold" href="otros.html">👜 Otras Cosas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+
+        <!-- Sidebar -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu" style="width: 280px;">
+            <div class="offcanvas-header bg-dark text-white">
+                <h5 class="offcanvas-title">Menú</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body bg-light">
+                <div class="list-group">
+                    <a href="registro.html" class="list-group-item list-group-item-action fs-5">
+                        <i class="fas fa-user-plus me-2"></i> Registro
+                    </a>
+                    <a href="admin.php" class="list-group-item list-group-item-action fs-5">
+                        <i class="fas fa-cogs me-2"></i> Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="flex-grow-1 p-4">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold">👦 Colección para Niños</h2>
+                
+                <div class="row g-4">
+
+                    <!-- Producto 1 -->
+                    <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (1).JPEG" class="card-img-top product-img" alt="Pantalón de mezclilla">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón de mezclilla</h5>
+                                <p class="text-success fw-bold">$284</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:mezclilla azul</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (1)', 'Pantalón de mezclilla', 284, 'n1 (1).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Producto 2 -->
+                    <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (2).jpeg" class="card-img-top product-img" alt="Playera estampada(starwars)">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Playera estampada<br>(starwars)</h5>
+                                <p class="text-success fw-bold">$100</p>
+                                <p class="card-text text-muted small">Ropa fresca para jugar<br>Talla:chica<br>Color:blanca(con estampado)</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (2)', 'Playera estampada(starwars)', 100, 'n1 (2).jpeg')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+ <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (3).jpeg" class="card-img-top product-img" alt="Pantalón de mezclilla con diseños de estampado">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón de mezclilla con diseños de estampado</h5>
+                                <p class="text-success fw-bold">$170</p>
+                                <p class="card-text text-muted small">Ropa fresca para jugar<br>Talla:chica<br>Color:Mezclilla azul claro</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (3)', 'Pantalón de mezclilla con diseños de estampado', 170, 'n1 (3).jpeg')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (4).JPEG" class="card-img-top product-img" alt="Chamarra">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chamarra </h5>
+                                <p class="text-success fw-bold">$300</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:verde</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (4)', 'Chamarra', 300, 'n1 (4).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (5).JPEG" class="card-img-top product-img" alt="Playera estampada(dinosaurio)">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Playera estampada<br>(dinosaurio)</h5>
+                                <p class="text-success fw-bold">$120</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:Blanca(con estampado)</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (5)', 'Playera estampada(dinosaurio)', 120, 'n1 (5).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (6).JPEG" class="card-img-top product-img" alt="Playera lisa">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Playera lisa</h5>
+                                <p class="text-success fw-bold">$100</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:blanca</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (6)', 'Playera lisa', 100, 'n1 (6).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (7).JPEG" class="card-img-top product-img" alt="Chamarra invernal">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chamarra invernal</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:verde</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (7)', 'Chamarra invernal', 280, 'n1 (7).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                     
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (8).JPEG" class="card-img-top product-img" alt="Chamarra de invierno">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chamarra de invierno</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:azul marino</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (8)', 'Chamarra de invierno', 280, 'n1 (8).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (9).JPEG" class="card-img-top product-img" alt="Pantalón">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón</h5>
+                                <p class="text-success fw-bold">$200</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:azul marino</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (9)', 'Pantalón', 200, 'n1 (9).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+ <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (10).JPEG" class="card-img-top product-img" alt="Playera lisa para niña">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Playera lisa para niña</h5>
+                                <p class="text-success fw-bold">$100</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:roja</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (10)', 'Playera lisa para niña', 100, 'n1 (10).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+ <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (11).JPEG" class="card-img-top product-img" alt="Playera estampada para niña">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Playera estampada para niña</h5>
+                                <p class="text-success fw-bold">$150</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:rosa(con estampado)</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (11)', 'Playera estampada para niña', 150, 'n1 (11).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                   <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (12).JPEG" class="card-img-top product-img" alt="Chamarra para niña">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chamarra para niña</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:azul marino</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (12)', 'Chamarra para niña', 280, 'n1 (12).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+ 
+ <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (13).JPEG" class="card-img-top product-img" alt="Pantalón con estampado">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón con estampado</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:azul</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (13)', 'Pantalón con estampado', 280, 'n1 (13).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+        
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (15).JPEG" class="card-img-top product-img" alt="Conjunto pantalón y playera">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Conjunto pantalón y playera</h5>
+                                <p class="text-success fw-bold">$300</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:turquesa</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (15)', 'Conjunto pantalón y playera', 300, 'n1 (15).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (16).JPEG" class="card-img-top product-img" alt="Pantalón con grecas">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón con grecas</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:Azul</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (16)', 'Pantalón con grecas', 280, 'n1 (16).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (18).JPEG" class="card-img-top product-img" alt="Chamarra invernal para niña">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Chamarra invernal para niña</h5>
+                                <p class="text-success fw-bold">$280</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:rosa</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (18)', 'Chamarra invernal para niña', 280, 'n1 (18).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (19).JPEG" class="card-img-top product-img" alt="Pantalón acampanado">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Pantalón acampanado</h5>
+                                <p class="text-success fw-bold">$200</p>
+                                <p class="card-text text-muted small">Conjunto cómodo y colorido<br>Talla:chica<br>Color:azul</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (19)', 'Pantalón acampanado', 200, 'n1 (19).JPEG')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                     
+
+
+                    <!-- Ejemplo Producto 21 (último) -->
+                    <div class="col-md-4 col-lg-3 col-sm-6">
+                        <div class="card product-card h-100">
+                            <img src="n1 (21).jpeg" class="card-img-top product-img" alt="Conjunto de chamarra y pantalón">
+                            <div class="card-body d-flex flex-column">
+                                <h5 class="card-title">Conjunto de chamarra y pantalón</h5>
+                                <p class="text-success fw-bold">$450</p>
+                                <p class="card-text text-muted small">Edición especial<br>Talla:chica<br>Color:conjunto color rosa</p>
+                                <button class="btn btn-primary mt-auto" onclick="agregarAlCarrito('n1 (21)', 'Conjunto de chamarra y pantalón', 450, 'n1 (21).jpeg')">
+                                    Agregar al carrito
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+     <!-- Botón Sidebar -->
+    <button class="btn btn-dark position-fixed bottom-0 start-0 m-4 rounded-circle shadow" 
+            style="width: 60px; height: 60px; z-index: 1050;" 
+            data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+        <i class="fas fa-bars fa-2x"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // =============== BUSCADOR FUNCIONAL ===============
+        const searchInput = document.getElementById('searchInput');
+        const productCards = document.querySelectorAll('.product-card');
+
+        searchInput.addEventListener('keyup', function() {
+            const filter = this.value.toLowerCase().trim();
+
+            productCards.forEach(card => {
+                const title = card.querySelector('.card-title').textContent.toLowerCase();
+                if (title.includes(filter)) {
+                    card.parentElement.style.display = '';   // Mostrar
+                } else {
+                    card.parentElement.style.display = 'none'; // Ocultar
+                }
+            });
+        });
+    </script>
+</body>
+</html>

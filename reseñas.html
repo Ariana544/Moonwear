@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reseñas - Moon Wear</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        .navbar-top { position: sticky; top: 0; z-index: 1030; }
+        .navbar-categorias { position: sticky; top: 76px; z-index: 1020; }
+        .star {
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ddd;
+        }
+        .star:hover, .star.active {
+            color: #ffc107;
+        }
+        .review-card {
+            border-left: 5px solid #e91e63;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Barra Superior Principal -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3 navbar-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold fs-3" href="index.html">🌙 Moon Wear</a>
+
+            
+
+            <div class="d-flex align-items-center gap-3">
+                <a href="compras.html" class="btn btn-outline-light">🛒 Compras</a>
+                <a href="ofertas.html" class="btn btn-outline-light">💸 Ofertas</a>
+                <a href="reseñas.html" class="btn btn-outline-light active">🗣 Reseñas</a>
+                <a href="recomendaciones.html" class="btn btn-outline-light">⭐ Recomendaciones</a>
+                
+                <button onclick="mostrarCarrito()" class="btn btn-warning position-relative">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-count badge bg-danger position-absolute top-0 start-100 translate-middle">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Segunda Barra - Categorías -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom py-2 navbar-categorias">
+        <div class="container">
+            <ul class="navbar-nav mx-auto gap-4">
+                <li class="nav-item"><a class="nav-link fw-bold" href="ninos.html">👦 Niños</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold" href="dama.html">👗 Dama</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold" href="caballero.html">👔 Caballero</a></li>
+                <li class="nav-item"><a class="nav-link fw-bold" href="otros.html">👜 Otras Cosas</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="d-flex">
+
+        <!-- Barra Lateral -->
+        <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMenu" style="width: 280px;">
+            <div class="offcanvas-header bg-dark text-white">
+                <h5 class="offcanvas-title">Menú</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas"></button>
+            </div>
+            <div class="offcanvas-body bg-light">
+                <div class="list-group">
+                    <a href="registro.html" class="list-group-item list-group-item-action fs-5">
+                        <i class="fas fa-user-plus me-2"></i> Registro
+                    </a>
+                    <a href="admin.php" class="list-group-item list-group-item-action fs-5">
+                        <i class="fas fa-cogs me-2"></i> Admin
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenido Principal -->
+        <div class="flex-grow-1 p-4">
+            <div class="container">
+                <h2 class="text-center mb-5 display-5 fw-bold">🗣 Reseñas de Clientes</h2>
+                
+                <div class="row">
+                    <!-- Columna Izquierda: Formulario -->
+                    <div class="col-lg-5 mb-5">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h5>Escribe tu reseña</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="reviewForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Tu Nombre</label>
+                                        <input type="text" class="form-control" id="reviewNombre" required placeholder="Tu nombre">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Calificación</label>
+                                        <div id="stars" class="mb-2">
+                                            <span class="star" data-value="1">★</span>
+                                            <span class="star" data-value="2">★</span>
+                                            <span class="star" data-value="3">★</span>
+                                            <span class="star" data-value="4">★</span>
+                                            <span class="star" data-value="5">★</span>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Tu Comentario</label>
+                                        <textarea class="form-control" id="reviewComentario" rows="4" required placeholder="¿Qué te pareció nuestro servicio y productos?"></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Publicar Reseña</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Columna Derecha: Lista de Reseñas -->
+                    <div class="col-lg-7">
+                        <h4>Reseñas Recientes</h4>
+                        <div id="reviewsList" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Botón Sidebar -->
+    <button class="btn btn-dark position-fixed bottom-0 start-0 m-4 rounded-circle shadow" 
+            style="width: 60px; height: 60px; z-index: 1050;" 
+            data-bs-toggle="offcanvas" data-bs-target="#sidebarMenu">
+        <i class="fas fa-bars fa-2x"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+    <script>
+        let calificacion = 0;
+
+        // Selección de estrellas
+        document.querySelectorAll('.star').forEach(star => {
+            star.addEventListener('click', () => {
+                calificacion = parseInt(star.dataset.value);
+                document.querySelectorAll('.star').forEach(s => {
+                    s.classList.toggle('active', parseInt(s.dataset.value) <= calificacion);
+                });
+            });
+        });
+
+        // Cargar reseñas guardadas
+        function cargarReseñas() {
+            const reseñas = JSON.parse(localStorage.getItem('reseñasMoonWear')) || [];
+            const container = document.getElementById('reviewsList');
+            
+            if (reseñas.length === 0) {
+                container.innerHTML = `<p class="text-muted">Aún no hay reseñas. ¡Sé el primero en opinar!</p>`;
+                return;
+            }
+
+            let html = '';
+            reseñas.reverse().forEach(reseña => {
+                html += `
+                    <div class="card review-card mb-3">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between">
+                                <h5>${reseña.nombre}</h5>
+                                <div>${'★'.repeat(reseña.calificacion)}</div>
+                            </div>
+                            <p class="mt-2">${reseña.comentario}</p>
+                            <small class="text-muted">${new Date(reseña.fecha).toLocaleDateString()}</small>
+                        </div>
+                    </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        // Enviar reseña
+        document.getElementById('reviewForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nombre = document.getElementById('reviewNombre').value.trim();
+            const comentario = document.getElementById('reviewComentario').value.trim();
+
+            if (!nombre || !comentario || calificacion === 0) {
+                alert("Por favor completa todos los campos y selecciona una calificación.");
+                return;
+            }
+
+            const reseñas = JSON.parse(localStorage.getItem('reseñasMoonWear')) || [];
+            reseñas.push({
+                nombre: nombre,
+                calificacion: calificacion,
+                comentario: comentario,
+                fecha: new Date().toISOString()
+            });
+
+            localStorage.setItem('reseñasMoonWear', JSON.stringify(reseñas));
+
+            alert("¡Gracias por tu reseña! ❤️");
+            this.reset();
+            calificacion = 0;
+            document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+            cargarReseñas();
+        });
+
+        // Inicializar
+        document.addEventListener('DOMContentLoaded', cargarReseñas);
+    </script>
+</body>
+</html>

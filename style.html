@@ -1,0 +1,70 @@
+:root {
+    --primary: #e91e63;
+    --accent: #ff9800;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background-color: #f8f9fa;
+}
+
+.navbar-top {
+    background: linear-gradient(135deg, #ff4081, #f50057);
+}
+
+.nav-link {
+    color: white !important;
+    font-weight: 500;
+}
+
+.card {
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+}
+
+.product-img {
+    height: 260px;
+    object-fit: cover;
+}
+
+.star {
+    cursor: pointer;
+    font-size: 1.4rem;
+    color: #ddd;
+}
+
+.star:hover,
+.star.active {
+    color: #ffc107;
+}
+
+.btn-add {
+    background-color: var(--primary);
+    border: none;
+}
+
+.btn-add:hover {
+    background-color: #c2185b;
+}.category-card {
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    border-radius: 15px;
+    transition: all 0.3s;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.category-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+}
